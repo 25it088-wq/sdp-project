@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Organ Donor & Finder Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* RESET */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at top left, #ffe6f7 0%, #e0f7ff 35%, #f1ffe0 70%, #fff6e0 100%);
+      color: #222;
+      overflow-x: hidden;
+    }
+
+    /* GLOBALS */
+    :root {
+      --primary: #ff3d8a;
+      --primary-dark: #e0206e;
+      --secondary: #3f8cff;
+      --accent: #00c9a7;
+      --bg-card: #ffffff;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.18);
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --transition-fast: 0.25s ease;
+      --transition-med: 0.45s ease;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* NAVBAR */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.65));
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: conic-gradient(from 180deg, #ff6cab, #ffb86c, #00c9a7, #3f8cff, #ff6cab);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.1rem;
+      box-shadow: 0 0 0 3px rgba(255, 61, 138, 0.2);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 61, 138, 0.4); }
+      70% { transform: scale(1.06); box-shadow: 0 0 0 12px rgba(255, 61, 138, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 61, 138, 0); }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-weight: 500;
+      color: #334155;
+      transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 2px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transform-origin: center;
+      transform: scaleX(0);
+      opacity: 0;
+      transition: transform var(--transition-med), opacity var(--transition-med);
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 61, 138, 0.08);
+      color: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+
+    .nav-cta {
+      padding: 0.5rem 1.1rem;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #ff6cab, #ff3d8a);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(255, 61, 138, 0.4);
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 30px rgba(255, 61, 138, 0.45);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7rem 1.5rem 3rem;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-left {
+      position: relative;
+    }
+
+    .floating-pill {
+      position: absolute;
+      top: -18px;
+      left: 0;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
+      animation: floatY 2.2s ease-in-out infinite alternate;
+    }
+
+    .floating-pill span.icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #00c9a7, #3f8cff);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+    }
+
+    @keyframes floatY {
+      from { transform: translateY(0px); }
+      to { transform: translateY(8px); }
+    }
+
+    .hero-title {
+      font-size: 2.6rem;
+      line-height: 1.18;
+      margin-bottom: 0.9rem;
+      color: #0f172a;
+    }
+
+    .hero-title span.highlight {
+      background: linear-gradient(120deg, #ff6cab, #ffb86c);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: #4b5563;
+      max-width: 430px;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .btn-main {
+      padding: 0.7rem 1.3rem;
+      border-radius: var(--radius-pill);
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      font-size: 0.9rem;
+      color: #fff;
+      background: linear-gradient(135deg, #ff6cab, #ff3d8a, #ffb86c);
+      box-shadow: 0 14px 32px rgba(248, 113, 113, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+    }
+
+    .btn-main:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 18px 36px rgba(248, 113, 113, 0.5);
+      filter: brightness(1.03);
+    }
+
+    .btn-outline {
+      padding: 0.7rem 1.05rem;
+      border-radius: var(--radius-pill);
+      border: 1px dashed rgba(148, 163, 184, 0.9);
+      background: rgba(255, 255, 255, 0.9);
+      color: #0f172a;
+      font-weight: 500;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background var(--transition-fast), border var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 1);
+      border-color: var(--secondary);
+      transform: translateY(-1px);
+    }
+
+    .hero-metrics {
+      margin-top: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    .metric {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .metric strong {
+      font-size: 1.1rem;
+      color: #0f172a;
+    }
+
+    /* HERO RIGHT / CARD */
+    .hero-right {
+      position: relative;
+    }
+
+    .donor-card {
+      position: relative;
+      background: radial-gradient(circle at top, #ffe5f3 0%, #ffffff 40%, #e6f4ff 100%);
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+      padding: 1.6rem 1.6rem 1.3rem;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      animation: cardFloat 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes cardFloat {
+      from { transform: translateY(0px) rotate(-0.5deg); }
+      to { transform: translateY(8px) rotate(0.5deg); }
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .status-pill {
+      padding: 0.2rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: rgba(22, 163, 74, 0.06);
+      color: #15803d;
+      border: 1px solid rgba(22, 163, 74, 0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+    }
+
+    .card-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .heart-3d {
+      width: 120px;
+      height: 120px;
+      border-radius: 36% 64% 56% 44% / 36% 44% 56% 64%;
+      background: radial-gradient(circle at 30% 20%, #ffe5ef 0%, #ff3d8a 35%, #b91c1c 100%);
+      position: relative;
+      margin: 0 auto;
+      box-shadow: 0 25px 45px rgba(248, 113, 113, 0.6);
+      animation: heartbeat 1.25s ease-in-out infinite;
+    }
+
+    .heart-3d::before,
+    .heart-3d::after {
+      content: "";
+      position: absolute;
+      width: 60%;
+      height: 60%;
+      border-radius: 50%;
+      background: inherit;
+      top: -18%;
+    }
+
+    .heart-3d::before {
+      left: 0%;
+    }
+
+    .heart-3d::after {
+      right: 0%;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1) translateY(0); }
+      20% { transform: scale(1.08) translateY(-1px); }
+      40% { transform: scale(0.98) translateY(1px); }
+      60% { transform: scale(1.06) translateY(-1px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    .card-stats {
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      color: #475569;
+    }
+
+    .card-stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .chip {
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: rgba(59, 130, 246, 0.08);
+      color: #1d4ed8;
+    }
+
+    .progress-bar {
+      position: relative;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.3);
+      overflow: hidden;
+      margin-top: 0.35rem;
+    }
+
+    .progress-fill {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #22c55e, #22c55e, #f97316);
+      transform-origin: left;
+      transform: scaleX(0.82);
+      animation: progressPulse 1.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes progressPulse {
+      from { transform: scaleX(0.75); }
+      to { transform: scaleX(0.9); }
+    }
+
+    .card-footer {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: #64748b;
+    }
+
+    .avatars {
+      display: flex;
+      align-items: center;
+    }
+
+    .avatar-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff6cab, #ffb86c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.75rem;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px rgba(248, 250, 252, 0.8);
+      margin-left: -8px;
+    }
+
+    .avatar-circle:first-child {
+      margin-left: 0;
+    }
+
+    .sparkles {
+      position: absolute;
+      inset: -40px;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.8) 0, transparent 50%),
+        radial-gradient(circle at 80% 0%, rgba(219, 234, 254, 0.7) 0, transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(254, 249, 195, 0.7) 0, transparent 45%),
+        radial-gradient(circle at 0% 100%, rgba(209, 250, 229, 0.8) 0, transparent 45%);
+      opacity: 0.7;
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+      animation: sparkle 16s linear infinite alternate;
+    }
+
+    @keyframes sparkle {
+      from { transform: translate3d(-8px, -4px, 0); }
+      to { transform: translate3d(8px, 4px, 0); }
+    }
+
+    /* MAIN SECTIONS */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem 3rem;
+    }
+
+    section {
+      margin-top: 3.5rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      color: #0f172a;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: #6b7280;
+      margin-bottom: 1.2rem;
+    }
+
+    /* INFO GRID */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1rem;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.1);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition-med), box-shadow var(--transition-med), border-color var(--transition-med);
+    }
+
+    .info-card::before {
+      content: "";
+      position: absolute;
+      inset: -40px;
+      background: radial-gradient(circle at top left, rgba(251, 113, 133, 0.16) 0, transparent 50%);
+      opacity: 0;
+      transition: opacity var(--transition-med);
+    }
+
+    .info-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+      border-color: rgba(96, 165, 250, 0.9);
+    }
+
+    .info-card:hover::before {
+      opacity: 1;
+    }
+
+    .info-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.6rem;
+      font-size: 1rem;
+      color: #0f172a;
+      background: linear-gradient(135deg, rgba(248, 113, 113, 0.1), rgba(56, 189, 248, 0.15));
+    }
+
+    .info-card h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.35rem;
+      color: #0f172a;
+    }
+
+    .info-card p {
+      font-size: 0.83rem;
+      color: #6b7280;
+    }
+
+    /* FORMS */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.4rem;
+      align-items: flex-start;
+    }
+
+    .form-card {
+      background: var(--bg-card);
+      border-radius: 22px;
+      padding: 1.3rem 1.2rem 1.2rem;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-card::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      bottom: -60px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(248, 113, 113, 0.2), transparent 70%);
+    }
+
+    .form-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .form-header h3 {
+      font-size: 1rem;
+      color: #0f172a;
+    }
+
+    .form-header span {
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    .form-group {
+      margin-bottom: 0.7rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+      color: #374151;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      font-family: inherit;
+      padding: 0.5rem 0.7rem;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      font-size: 0.8rem;
+      outline: none;
+      transition: border var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast), background var(--transition-fast);
+      background: rgba(248, 250, 252, 0.8);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+      transform: translateY(-1px);
+      background: #fff;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+
+    .btn-submit {
+      margin-top: 0.4rem;
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 14px 26px rgba(34, 197, 94, 0.4);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 18px 30px rgba(34, 197, 94, 0.45);
+      filter: brightness(1.03);
+    }
+
+    .form-note {
+      margin-top: 0.3rem;
+      font-size: 0.7rem;
+      color: #9ca3af;
+    }
+
+    /* LIST SECTION */
+    .lists-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 1.4rem;
+      align-items: start;
+    }
+
+    .list-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 1rem;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.14);
+      max-height: 270px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #c4c4ff #f1f5f9;
+    }
+
+    .list-card::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .list-card::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+
+    .list-card::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #60a5fa, #a855f7);
+      border-radius: 999px;
+    }
+
+    .list-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+      gap: 0.4rem;
+      padding: 0.55rem 0.55rem;
+      border-radius: 14px;
+      margin-bottom: 0.4rem;
+      background: rgba(248, 250, 252, 0.9);
+      font-size: 0.78rem;
+      align-items: center;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+    }
+
+    .list-item:nth-child(odd) {
+      background: rgba(239, 246, 255, 0.9);
+    }
+
+    .list-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(148, 163, 184, 0.4);
+      background: #fff;
+    }
+
+    .pill-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: #1d4ed8;
+      background: rgba(219, 234, 254, 1);
+    }
+
+    .btn-match {
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #3b82f6, #a855f7);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 10px 20px rgba(59, 130, 246, 0.4);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+    }
+
+    .btn-match:hover {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 12px 24px rgba(59, 130, 246, 0.45);
+      filter: brightness(1.03);
+    }
+
+    /* ALERT / TOAST */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(120%);
+      background: #0f172a;
+      color: #f9fafb;
+      padding: 0.65rem 1.1rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      z-index: 9999;
+      opacity: 0;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0%);
+      opacity: 1;
+    }
+
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.4);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 1.6rem 1.5rem 2.2rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #6b7280;
+      background: linear-gradient(180deg, transparent, rgba(15, 23, 42, 0.04));
+    }
+
+    footer span {
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-right {
+        order: -1;
+      }
+      .hero {
+        padding-top: 6.2rem;
+      }
+    }
+
+    @media (max-width: 840px) {
+      .info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .form-grid,
+      .lists-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .form-card,
+      .list-card {
+        max-height: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        padding-inline: 1rem;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero-title {
+        font-size: 2.15rem;
+      }
+      .info-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .list-item {
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      }
+      .list-item .btn-match {
+        grid-column: 1 / -1;
+        justify-self: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav">
+      <div class="logo">
+        <div class="logo-icon">❤</div>
+        <span>LifeLink OrganCare</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#about">Why Donate?</a>
+        <a href="#forms">Register</a>
+        <a href="#lists">Live Matches</a>
+      </nav>
+      <button class="nav-cta" onclick="scrollToForms()">Pledge Now</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="floating-pill">
+          <span class="icon">⚡</span>
+          Real‑time donor & seeker matches
+        </div>
+        <h1 class="hero-title">
+          Turn <span class="highlight">one decision</span> into
+          many new beginnings.
+        </h1>
+        <p class="hero-subtitle">
+          Register as an organ donor or submit a request in one place. A single pledge can restore sight, breath, and life for multiple families.
+        </p>
+
+        <div class="hero-badges">
+          <span class="badge">
+            <span class="badge-dot"></span>
+            1 donor can save up to 8 lives
+          </span>
+          <span class="badge">
+            <span class="badge-dot" style="background:#3b82f6;"></span>
+            Transparent & secure records
+          </span>
+          <span class="badge">
+            <span class="badge-dot" style="background:#f97316;"></span>
+            Support for families & patients
+          </span>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn-main" onclick="scrollToForms()">
+            Become a Donor
+            <span>→</span>
+          </button>
+          <button class="btn-outline" onclick="scrollToLists()">
+            Find a Matching Donor
+          </button>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong id="donorCount">120</strong>
+            <span>registered donors this week</span>
+          </div>
+          <div class="metric">
+            <strong id="matchCount">34</strong>
+            <span>successful matches recorded</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="donor-card">
+          <div class="sparkles"></div>
+          <div class="card-header">
+            <div class="card-title">Live Match Monitor</div>
+            <div class="status-pill">
+              <span class="status-dot"></span>
+              Matching donors now
+            </div>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="heart-3d"></div>
+            </div>
+            <div class="card-stats">
+              <div class="card-stats-row">
+                <span>Priority Organ</span>
+                <span class="chip">Kidney • O+</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill"></div>
+              </div>
+              <div class="card-stats-row">
+                <span>Average wait time</span>
+                <span><strong>14 days</strong></span>
+              </div>
+              <div class="card-stats-row">
+                <span>Nearby registered donors</span>
+                <span><strong id="nearbyDonors">18</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="avatars">
+              <div class="avatar-circle">AK</div>
+              <div class="avatar-circle">RS</div>
+              <div class="avatar-circle">MJ</div>
+            </div>
+            <span>Recently matched donors & recipients</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- ABOUT SECTION -->
+    <section id="about">
+      <h2 class="section-title">Why organ donation matters</h2>
+      <p class="section-subtitle">
+        Donated organs give patients a second chance at life and reduce waiting lists for critical transplants worldwide.
+      </p>
+
+      <div class="info-grid">
+        <article class="info-card">
+          <div class="info-icon">🌈</div>
+          <h3>Give multiple gifts at once</h3>
+          <p>
+            One donor can help several people by donating vital organs and tissues, transforming outcomes for patients and their families.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <div class="info-icon">🛡️</div>
+          <h3>Safe, ethical & legal</h3>
+          <p>
+            Organ donation is guided by strict medical checks and legal safeguards to protect both donors and recipients.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <div class="info-icon">🤝</div>
+          <h3>Support during the journey</h3>
+          <p>
+            Coordinators and counselors assist families with consent, communication, and follow‑up support during donation and transplant.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FORMS SECTION -->
+    <section id="forms">
+      <h2 class="section-title">Register as donor or seeker</h2>
+      <p class="section-subtitle">
+        Fill in quick details to join the donor registry or request an organ. This demo stores data only in the browser for project purposes.
+      </p>
+
+      <div class="form-grid">
+        <!-- DONOR FORM -->
+        <div class="form-card">
+          <div class="form-header">
+            <h3>Donor Registration</h3>
+            <span>Make a pledge today</span>
+          </div>
+
+          <form id="donorForm">
+            <div class="form-group">
+              <label for="donorName">Full name</label>
+              <input type="text" id="donorName" required placeholder="Enter your name" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="donorAge">Age</label>
+                <input type="number" id="donorAge" min="18" max="90" required placeholder="18+" />
+              </div>
+              <div class="form-group">
+                <label for="donorBlood">Blood group</label>
+                <select id="donorBlood" required>
+                  <option value="">Select</option>
+                  <option>O+</option>
+                  <option>O-</option>
+                  <option>A+</option>
+                  <option>A-</option>
+                  <option>B+</option>
+                  <option>B-</option>
+                  <option>AB+</option>
+                  <option>AB-</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="donorOrgan">Organs willing to donate</label>
+                <select id="donorOrgan" required>
+                  <option value="">Select</option>
+                  <option>Kidney</option>
+                  <option>Liver</option>
+                  <option>Heart</option>
+                  <option>Lungs</option>
+                  <option>Cornea</option>
+                  <option>Pancreas</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="donorCity">City</label>
+                <input type="text" id="donorCity" required placeholder="Example: Chennai" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="donorContact">Contact number</label>
+              <input type="tel" id="donorContact" required placeholder="Phone or email" />
+            </div>
+
+            <button type="submit" class="btn-submit">
+              Save Donor
+              <span>✓</span>
+            </button>
+            <p class="form-note">
+              Note: This is a demo academic project. Data is not sent to any real hospital or registry.
+            </p>
+          </form>
+        </div>
+
+        <!-- SEEKER FORM -->
+        <div class="form-card">
+          <div class="form-header">
+            <h3>Recipient / Finder</h3>
+            <span>Request an organ</span>
+          </div>
+
+          <form id="finderForm">
+            <div class="form-group">
+              <label for="finderName">Full name</label>
+              <input type="text" id="finderName" required placeholder="Enter patient's name" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="finderOrgan">Organ required</label>
+                <select id="finderOrgan" required>
+                  <option value="">Select</option>
+                  <option>Kidney</option>
+                  <option>Liver</option>
+                  <option>Heart</option>
+                  <option>Lungs</option>
+                  <option>Cornea</option>
+                  <option>Pancreas</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="finderBlood">Blood group</label>
+                <select id="finderBlood" required>
+                  <option value="">Select</option>
+                  <option>O+</option>
+                  <option>O-</option>
+                  <option>A+</option>
+                  <option>A-</option>
+                  <option>B+</option>
+                  <option>B-</option>
+                  <option>AB+</option>
+                  <option>AB-</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="finderCity">City</label>
+                <input type="text" id="finderCity" required placeholder="Example: Hyderabad" />
+              </div>
+              <div class="form-group">
+                <label for="urgency">Urgency level</label>
+                <select id="urgency" required>
+                  <option value="">Select</option>
+                  <option>Critical</option>
+                  <option>High</option>
+                  <option>Moderate</option>
+                  <option>Low</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="finderContact">Contact number</label>
+              <input type="tel" id="finderContact" required placeholder="Phone or email" />
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Additional notes</label>
+              <textarea id="notes" rows="3" placeholder="Hospital name, doctor, or any extra details"></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit" style="background:linear-gradient(135deg,#3b82f6,#a855f7);box-shadow:0 14px 26px rgba(59,130,246,0.4);">
+              Save Request
+              <span>★</span>
+            </button>
+            <p class="form-note">
+              This interface is for demonstration. Matching suggestions are simulated using JavaScript logic only.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTS / MATCHING SECTION -->
+    <section id="lists">
+      <h2 class="section-title">Live donors & requests</h2>
+      <p class="section-subtitle">
+        As you add donors and requests, this section shows simulated matches based on organ type, blood group, and city.
+      </p>
+
+      <div class="lists-grid">
+        <!-- DONOR LIST -->
+        <div>
+          <h3 style="font-size:1rem;margin-bottom:0.4rem;color:#0f172a;">Registered Donors</h3>
+          <div id="donorList" class="list-card">
+            <!-- Donor entries will appear here -->
+            <p style="font-size:0.8rem;color:#9ca3af;">
+              No donors yet. Fill the donor form to add your first entry.
+            </p>
+          </div>
+        </div>
+
+        <!-- REQUEST LIST -->
+        <div>
+          <h3 style="font-size:1rem;margin-bottom:0.4rem;color:#0f172a;">Organ Requests</h3>
+          <div id="requestList" class="list-card">
+            <!-- Request entries will appear here -->
+            <p style="font-size:0.8rem;color:#9ca3af;">
+              No requests yet. Fill the recipient form to add your first entry.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast">
+    <span class="toast-dot"></span>
+    <span id="toastMessage">Saved successfully</span>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      Academic demo project • <span>Organ Donor & Finder Portal</span> • Built with HTML, CSS & JavaScript
+    </p>
+  </footer>
+
+  <script>
+    // SIMPLE DATA STORAGE (IN MEMORY + LOCALSTORAGE)
+    const donors = JSON.parse(localStorage.getItem("donors") || "[]");
+    const requests = JSON.parse(localStorage.getItem("requests") || "[]");
+
+    const donorForm = document.getElementById("donorForm");
+    const finderForm = document.getElementById("finderForm");
+    const donorList = document.getElementById("donorList");
+    const requestList = document.getElementById("requestList");
+    const donorCountEl = document.getElementById("donorCount");
+    const matchCountEl = document.getElementById("matchCount");
+    const nearbyDonorsEl = document.getElementById("nearbyDonors");
+    const toast = document.getElementById("toast");
+    const toastMsg = document.getElementById("toastMessage");
+
+    function showToast(message) {
+      toastMsg.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2600);
+    }
+
+    function scrollToForms() {
+      document.getElementById("forms").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function scrollToLists() {
+      document.getElementById("lists").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Render donors
+    function renderDonors() {
+      donorList.innerHTML = "";
+      if (donors.length === 0) {
+        donorList.innerHTML = '<p style="font-size:0.8rem;color:#9ca3af;">No donors yet. Fill the donor form to add your first entry.</p>';
+        return;
+      }
+
+      donors.forEach((d, index) => {
+        const div = document.createElement("div");
+        div.className = "list-item";
+        div.innerHTML = `
+          <div>
+            <strong>${d.name}</strong>
+            <div style="font-size:0.72rem;color:#6b7280;">${d.city} • Age ${d.age}</div>
+          </div>
+          <div>
+            <span class="pill-mini">${d.organ}</span>
+            <span class="pill-mini" style="margin-left:4px;background:#dcfce7;color:#166534;">${d.blood}</span>
+          </div>
+          <button class="btn-match" onclick="alert('Contact: ${d.contact}')">Contact</button>
+        `;
+        donorList.appendChild(div);
+      });
+    }
+
+    // Render requests
+    function renderRequests() {
+      requestList.innerHTML = "";
+      if (requests.length === 0) {
+        requestList.innerHTML = '<p style="font-size:0.8rem;color:#9ca3af;">No requests yet. Fill the recipient form to add your first entry.</p>';
+        return;
+      }
+
+      requests.forEach((r, index) => {
+        const matchingDonor = findMatchingDonor(r);
+        const matchLabel = matchingDonor
+          ? "Potential match found"
+          : "No perfect match yet";
+
+        const div = document.createElement("div");
+        div.className = "list-item";
+        div.innerHTML = `
+          <div>
+            <strong>${r.name}</strong>
+            <div style="font-size:0.72rem;color:#6b7280;">Needs ${r.organ} • ${r.city}</div>
+          </div>
+          <div>
+            <span class="pill-mini" style="background:#fee2e2;color:#b91c1c;">${r.blood}</span>
+            <span class="pill-mini" style="margin-left:4px;background:#fef3c7;color:#92400e;">${r.urgency}</span>
+          </div>
+          <button class="btn-match" onclick="showMatchDetails(${index})">${matchLabel}</button>
+        `;
+        requestList.appendChild(div);
+      });
+    }
+
+    // Simple matching logic
+    function findMatchingDonor(request) {
+      return donors.find((d) =>
+        d.organ === request.organ &&
+        d.blood === request.blood &&
+        d.city.toLowerCase() === request.city.toLowerCase()
+      );
+    }
+
+    function showMatchDetails(index) {
+      const request = requests[index];
+      const donor = findMatchingDonor(request);
+
+      if (!donor) {
+        showToast("No exact match yet. Try checking nearby cities or compatible blood groups.");
+        return;
+      }
+
+      alert(
+        "Match found!\\n\\n" +
+        "Recipient: " + request.name + " (" + request.organ + ", " + request.blood + ")\\n" +
+        "City: " + request.city + "\\n\\n" +
+        "Donor: " + donor.name + "\\n" +
+        "City: " + donor.city + "\\n" +
+        "Contact: " + donor.contact
+      );
+      showToast("Potential donor found for " + request.name + " in " + request.city + ".");
+    }
+
+    // Update small stats in hero card
+    function updateStats() {
+      donorCountEl.textContent = donors.length + 120; // just for nice numbers
+      nearbyDonorsEl.textContent = donors.length + 18;
+      matchCountEl.textContent = requests.reduce((count, r) => count + (findMatchingDonor(r) ? 1 : 0), 34);
+    }
+
+    // Form handlers
+    donorForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const newDonor = {
+        name: document.getElementById("donorName").value.trim(),
+        age: document.getElementById("donorAge").value,
+        blood: document.getElementById("donorBlood").value,
+        organ: document.getElementById("donorOrgan").value,
+        city: document.getElementById("donorCity").value.trim(),
+        contact: document.getElementById("donorContact").value.trim()
+      };
+
+      donors.push(newDonor);
+      localStorage.setItem("donors", JSON.stringify(donors));
+      donorForm.reset();
+      renderDonors();
+      updateStats();
+      showToast("Donor added to demo registry.");
+    });
+
+    finderForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const newRequest = {
+        name: document.getElementById("finderName").value.trim(),
+        organ: document.getElementById("finderOrgan").value,
+        blood: document.getElementById("finderBlood").value,
+        city: document.getElementById("finderCity").value.trim(),
+        urgency: document.getElementById("urgency").value,
+        contact: document.getElementById("finderContact").value.trim(),
+        notes: document.getElementById("notes").value.trim()
+      };
+
+      requests.push(newRequest);
+      localStorage.setItem("requests", JSON.stringify(requests));
+      finderForm.reset();
+      renderRequests();
+      updateStats();
+      showToast("Request saved. Matching started in this demo.");
+    });
+
+    // Initial render
+    renderDonors();
+    renderRequests();
+    updateStats();
+
+    // Small floating number animation on load for hero metrics
+    function animateNumber(el, target) {
+      let start = 0;
+      const duration = 900;
+      const startTime = performance.now();
+
+      function update(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const value = Math.floor(progress * target);
+        el.textContent = value;
+        if (progress < 1) requestAnimationFrame(update);
+      }
+
+      requestAnimationFrame(update);
+    }
+
+    animateNumber(donorCountEl, parseInt(donorCountEl.textContent, 10));
+    animateNumber(matchCountEl, parseInt(matchCountEl.textContent, 10));
+    animateNumber(nearbyDonorsEl, parseInt(nearbyDonorsEl.textContent, 10));
+  </script>
+</body>
+</html>
